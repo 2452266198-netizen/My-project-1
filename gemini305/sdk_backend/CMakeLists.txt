@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.18)
+project(gemini305_sdk_backend LANGUAGES CXX)
+
+set(ORBBEC_SDK_ROOT "" CACHE PATH "Root of the Orbbec SDK v2 installation")
+find_path(ORBBEC_SDK_INCLUDE libobsensor/ObSensor.hpp HINTS "${ORBBEC_SDK_ROOT}/include" REQUIRED)
+find_library(ORBBEC_SDK_LIBRARY NAMES OrbbecSDK HINTS "${ORBBEC_SDK_ROOT}/lib" REQUIRED)
+find_package(Threads REQUIRED)
+get_filename_component(ORBBEC_SDK_LIBRARY_DIR "${ORBBEC_SDK_LIBRARY}" DIRECTORY)
+
+function(add_sdk_capture name source destination)
+    add_executable(${name} ${source})
+    target_compile_features(${name} PRIVATE cxx_std_17)
+    target_include_directories(${name} PRIVATE "${ORBBEC_SDK_INCLUDE}")
+    target_link_libraries(${name} PRIVATE "${ORBBEC_SDK_LIBRARY}" Threads::Threads)
+    set_target_properties(${name} PROPERTIES INSTALL_RPATH "${ORBBEC_SDK_LIBRARY_DIR}")
+    install(TARGETS ${name} RUNTIME DESTINATION "${destination}")
+endfunction()
+
+add_sdk_capture(gemini305_check gemini305_check.cpp .)
+add_sdk_capture(capture depth-test/capture.cpp depth-test)
+add_sdk_capture(capture_record_rgbd depth-test/capture.cpp depth-test)
+add_sdk_capture(capture_rgbd depth-test/capture_rgbd.cpp depth-test)

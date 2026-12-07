@@ -1,0 +1,13 @@
+__pycache__/
+build/
+.venv/
+recordings/
+*.npy
+*.npz
+*.y16
+*.yuyv
+*.onnx
+*.engine
+*.pth
+*.safetensors
+camera-labels.json
