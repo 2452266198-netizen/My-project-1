@@ -36,7 +36,7 @@ python -m gemini305.record infer /path/to/recording \
   --width 480 --count 30 --output /path/to/experiment/cffs
 ```
 
-本机已有 `recordings/desk-01`，包含 120 帧原生 RGB-D 和 120 对双彩色，两段分开采集。公开分支提供源码；实录、相机编号表、权重和 SDK 安装由运行方在本地提供。云端缺少实录时先完成公开资料调研、算法实现和标注为合成的几何测试。真实相机误差和机械臂端到端延迟留待在设备上验证。
+[Gemini 305 桌面导轨实录](https://github.com/2452266198-netizen/My-project-1/releases/tag/gemini305-desk01-sample-v1) 提供两段各 120 帧／对、1280×800 的脱敏数据。解压 `gemini305-desk01-public.tar.zst` 后，将上面命令的 `/path/to/recording` 换成 `desk-01-public`。包内 `masks.json` 给出各路保留区域，只在这些区域内部统计有效率和误差。两段分别采集，没有跨段同步与独立距离真值，适合验证回放、局部覆盖率、抖动和方法间差异。绝对误差和机械臂端到端延迟需用带独立参考的真机实验验证。
 
 ### 实验待办
 
